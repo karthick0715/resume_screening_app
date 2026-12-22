@@ -1,0 +1,19 @@
+# Web
+Flask>=3.0
+Werkzeug>=3.0
+waitress>=3.0          # production WSGI server (works on Windows and Linux)
+
+# Document text extraction (same libraries as Resume_Scanner.ipynb)
+pymupdf>=1.24
+python-docx>=1.1
+
+# Data / ML (same models as the notebook)
+numpy>=1.26
+pandas>=2.1
+torch>=2.2             # on Windows CPU-only: pip install torch --index-url https://download.pytorch.org/whl/cpu
+sentence-transformers>=3.0
+transformers>=4.40
+
+# Reports
+openpyxl>=3.1
+reportlab>=4.0

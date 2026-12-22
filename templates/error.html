@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }}{% endblock %}
+{% block heading %}{% if code == 404 %}Page not found{% else %}Something went wrong{% endif %}{% endblock %}
+{% block content %}
+<div class="card-x"><div class="empty">
+  <div class="ico"><i class="bi bi-{% if code == 404 %}compass{% else %}exclamation-triangle{% endif %}"></i></div>
+  <h3>Error {{ code }}</h3>
+  <p class="mb-3">{{ message }}</p>
+  <a class="btn btn-primary" href="{{ url_for('pages.dashboard') }}">Go to dashboard</a>
+</div></div>
+{% endblock %}

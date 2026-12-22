@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block heading %}Settings{% endblock %}
+{% block subheading %}Screening defaults and system status{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card-x mb-3">
+      <div class="card-head"><h2>Screening defaults</h2></div>
+      <div class="card-body-x">
+        <label class="form-label" for="defaultTopN">Default number of candidates (Top N)</label>
+        <div class="d-flex gap-2"><input type="number" min="1" max="1000" class="form-control" id="defaultTopN" style="max-width:140px"><button class="btn btn-primary" id="saveDefaults">Save</button></div>
+        <div class="small-muted mt-2">Pre-selected on the New Resume Screening page.</div>
+      </div>
+    </div>
+    <div class="card-x">
+      <div class="card-head"><h2>Screening model</h2></div>
+      <div class="card-body-x">
+        <div id="modelStatus" class="mb-3"></div>
+        <button class="btn btn-outline-primary" id="warmup"><i class="bi bi-lightning-charge me-1"></i>Load model now</button>
+        <div class="small-muted mt-2">Loading the model before the first screening avoids the wait during screening.</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card-x">
+      <div class="card-head"><h2>System configuration</h2><span class="sub ms-auto">Set with environment variables</span></div>
+      <div class="card-body-x p-0 pt-3"><table class="table table-x" id="sysTable"></table></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/settings.js') }}"></script>{% endblock %}

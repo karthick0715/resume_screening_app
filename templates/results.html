@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Screening Results{% endblock %}
+{% block heading %}<span id="resTitle">Screening results</span>{% endblock %}
+{% block subheading %}<span id="resSub">Loading…</span>{% endblock %}
+{% block actions %}
+<div class="dropdown">
+  <button class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" id="exportBtn" disabled><i class="bi bi-download me-1"></i>Export</button>
+  <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+    <li><h6 class="dropdown-header">Shortlisted candidates</h6></li>
+    <li><a class="dropdown-item" data-export="csv"><i class="bi bi-filetype-csv me-2"></i>CSV</a></li>
+    <li><a class="dropdown-item" data-export="xlsx"><i class="bi bi-file-earmark-excel me-2"></i>Excel</a></li>
+    <li><a class="dropdown-item" data-export="pdf"><i class="bi bi-file-earmark-pdf me-2"></i>PDF report</a></li>
+    <li><a class="dropdown-item" data-export="zip"><i class="bi bi-file-zip me-2"></i>Shortlisted resumes (ZIP)</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header">All candidates</h6></li>
+    <li><a class="dropdown-item" data-export="csv" data-scope="all"><i class="bi bi-filetype-csv me-2"></i>CSV (all)</a></li>
+    <li><a class="dropdown-item" data-export="xlsx" data-scope="all"><i class="bi bi-file-earmark-excel me-2"></i>Excel (all)</a></li>
+  </ul>
+</div>
+{% endblock %}
+{% block content %}
+<div id="resultsRoot" data-screening-id="{{ screening_id }}">
+  <div class="row g-3 mb-3">
+    {% for key, label, icon, cls in [('total','Resumes uploaded','files','ico-brand'),('processed','Processed','cpu','ico-info'),('shortlisted','Shortlisted','person-check','ico-ok'),('failed','Unreadable','exclamation-octagon','ico-bad')] %}
+    <div class="col-6 col-xl-3"><div class="card-x stat"><div class="ico {{ cls }}"><i class="bi bi-{{ icon }}"></i></div>
+      <div><div class="label">{{ label }}</div><div class="value" data-sum="{{ key }}">—</div></div></div></div>
+    {% endfor %}
+  </div>
+
+  <div id="statusBanner"></div>
+
+  <div class="card-x">
+    <div class="card-head flex-wrap">
+      <h2>Ranked candidates</h2>
+      <div class="btn-group btn-group-sm ms-2" role="group" aria-label="Show">
+        <input type="radio" class="btn-check" name="scope" id="scopeShort" value="shortlist" checked><label class="btn btn-outline-primary" for="scopeShort">Top N shortlist</label>
+        <input type="radio" class="btn-check" name="scope" id="scopeAll" value="all"><label class="btn btn-outline-primary" for="scopeAll">All ranked</label>
+      </div>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <label class="small-muted" for="topNSelect">Shortlist size</label>
+        <select class="form-select form-select-sm" id="topNSelect" style="width:auto">
+          {% for n in [5,10,15,20,25] %}<option value="{{ n }}">Top {{ n }}</option>{% endfor %}
+          <option value="custom">Custom…</option>
+        </select>
+        <input type="number" class="form-control form-control-sm d-none" id="topNCustom" min="1" max="1000" style="width:90px" placeholder="N">
+        <button class="btn btn-sm btn-light d-none" id="topNApply">Apply</button>
+      </div>
+    </div>
+    <div class="card-body-x pb-2">
+      <div class="filters mb-2">
+        <div class="search-input"><i class="bi bi-search"></i><input type="search" class="form-control" id="search" placeholder="Search by candidate name or file"></div>
+        <select class="form-select" id="minScore" aria-label="Minimum match score">
+          <option value="0">Any match score</option><option value="25">Score ≥ 25</option><option value="50">Score ≥ 50</option><option value="75">Score ≥ 75</option><option value="90">Score ≥ 90</option>
+        </select>
+        <span class="small-muted ms-auto" id="countText"></span>
+      </div>
+      <div class="callout callout-info d-none mb-2" id="resultMessage"><i class="bi bi-info-circle"></i><div></div></div>
+    </div>
+    <div class="table-wrap" id="tableWrap"><div class="p-4"><div class="skeleton mb-2" style="height:40px"></div><div class="skeleton mb-2" style="height:40px"></div><div class="skeleton" style="height:40px"></div></div></div>
+    <div class="card-body-x pt-2 small-muted"><i class="bi bi-info-circle me-1"></i><b>Match Score</b> (0–100) is the notebook's section-wise semantic similarity to the JD, scaled within this screening (100 = closest resume in this batch). It is not a probability and not a hiring recommendation. <b>Skills</b> columns are a literal keyword check and do not change the ranking; “missing” means the word was not found in the resume.</div>
+  </div>
+
+  <div class="card-x mt-3 d-none" id="failedCard">
+    <div class="card-head"><h2>Resumes that could not be processed</h2></div>
+    <div class="card-body-x" id="failedList"></div>
+  </div>
+</div>
+
+<div class="modal fade" id="viewerModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title" id="viewerTitle">Resume</h5>
+        <a class="btn btn-sm btn-light ms-auto me-2" id="viewerDownload"><i class="bi bi-download me-1"></i>Download</a>
+        <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body" id="viewerBody"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/viewer.js') }}"></script><script src="{{ url_for('static', filename='js/results.js') }}"></script>{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block heading %}Reports &amp; exports{% endblock %}
+{% block subheading %}Download shortlists and resumes for any completed screening{% endblock %}
+{% block content %}
+<div class="card-x">
+  <div class="card-body-x pb-2">
+    <div class="callout callout-info"><i class="bi bi-info-circle"></i><div>Every report includes the job title, screening date, candidate rank and match score, plus a note explaining that the score is relative decision-support information.</div></div>
+  </div>
+  <div class="table-wrap" id="reportsTable"><div class="p-4"><div class="skeleton mb-2" style="height:40px"></div><div class="skeleton" style="height:40px"></div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/reports.js') }}"></script>{% endblock %}

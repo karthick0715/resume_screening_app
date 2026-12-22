@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block subheading %}Overview of all resume screenings{% endblock %}
+{% block actions %}<a href="{{ url_for('pages.new_screening') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>New Screening</a>{% endblock %}
+{% block content %}
+<div class="row g-3 mb-3" id="statCards">
+  {% for key, label, icon, cls in [
+      ('uploaded','Resumes uploaded','cloud-arrow-up','ico-brand'),
+      ('processed','Successfully processed','cpu','ico-info'),
+      ('shortlisted','Candidates shortlisted','person-check','ico-ok'),
+      ('not_shortlisted','Not shortlisted','person-dash','ico-warn'),
+      ('avg_match_score','Average match score','speedometer2','ico-brand')] %}
+  <div class="col-12 col-sm-6 col-xl">
+    <div class="card-x stat">
+      <div class="ico {{ cls }}"><i class="bi bi-{{ icon }}"></i></div>
+      <div>
+        <div class="label">{{ label }}</div>
+        <div class="value" data-stat="{{ key }}"><span class="skeleton d-inline-block" style="width:60px;height:28px"></span></div>
+        <div class="hint" data-hint="{{ key }}"></div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-7">
+    <div class="card-x h-100">
+      <div class="card-head"><h2>Match score distribution</h2><span class="sub ms-auto">All processed resumes</span></div>
+      <div class="card-body-x"><div class="chart-box"><canvas id="scoreChart" aria-label="Match score distribution chart"></canvas></div></div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card-x h-100">
+      <div class="card-head"><h2>Shortlist outcome</h2></div>
+      <div class="card-body-x"><div class="chart-box"><canvas id="outcomeChart" aria-label="Shortlist outcome chart"></canvas></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card-x h-100">
+      <div class="card-head"><h2>Recent screening activity</h2><a class="ms-auto small" href="{{ url_for('pages.history') }}">View all</a></div>
+      <div class="card-body-x p-0 pt-3"><div class="table-wrap" id="recentTable"></div></div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card-x h-100">
+      <div class="card-head"><h2>Resumes screened per day</h2></div>
+      <div class="card-body-x"><div class="chart-box"><canvas id="activityChart" aria-label="Resumes per day chart"></canvas></div></div>
+    </div>
+  </div>
+</div>
+<p class="small-muted mt-3"><i class="bi bi-info-circle me-1"></i>The match score is relative: within each screening, 100 is the closest resume to the Job Description and 0 the furthest. It is decision-support information, not a hiring probability.</p>
+{% endblock %}
+{% block vendor %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

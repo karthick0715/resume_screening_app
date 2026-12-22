@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Screening History{% endblock %}
+{% block heading %}Screening history{% endblock %}
+{% block subheading %}Every screening you have run, newest first{% endblock %}
+{% block actions %}<a href="{{ url_for('pages.new_screening') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>New Screening</a>{% endblock %}
+{% block content %}
+<div class="card-x">
+  <div class="card-body-x pb-2">
+    <div class="filters">
+      <div class="search-input"><i class="bi bi-search"></i><input type="search" class="form-control" id="search" placeholder="Search by job title"></div>
+      <select class="form-select" id="statusFilter" aria-label="Status"><option value="">All statuses</option><option value="completed">Completed</option><option value="running">Running</option><option value="queued">Queued</option><option value="failed">Failed</option></select>
+    </div>
+  </div>
+  <div class="table-wrap" id="historyTable"><div class="p-4"><div class="skeleton mb-2" style="height:40px"></div><div class="skeleton" style="height:40px"></div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}"></script>{% endblock %}

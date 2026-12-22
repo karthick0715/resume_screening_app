@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Candidate Profile{% endblock %}
+{% block heading %}Candidate profile{% endblock %}
+{% block subheading %}<span id="cdSub">Loading…</span>{% endblock %}
+{% block actions %}
+<a class="btn btn-light" id="backLink" href="{{ url_for('pages.candidates') }}"><i class="bi bi-arrow-left me-1"></i>Back to results</a>
+<button class="btn btn-outline-primary" id="viewBtn"><i class="bi bi-eye me-1"></i>View original resume</button>
+<a class="btn btn-primary" id="downloadBtn" href="#"><i class="bi bi-download me-1"></i>Download resume</a>
+{% endblock %}
+{% block content %}
+<div id="cdRoot" data-resume-id="{{ resume_id }}">
+  <div class="row g-3">
+    <div class="col-xl-4">
+      <div class="card-x mb-3">
+        <div class="card-body-x">
+          <div class="d-flex gap-3 align-items-center mb-3">
+            <div class="avatar" id="cdAvatar">?</div>
+            <div class="min-w-0">
+              <div class="fs-5 fw-bold" id="cdName"><span class="skeleton d-inline-block" style="width:160px"></span></div>
+              <div class="small-muted" id="cdDesignation"></div>
+            </div>
+          </div>
+          <div id="cdRankRow" class="d-flex gap-2 align-items-center mb-3"></div>
+          <div class="mb-3"><div class="small-muted mb-1">Match score (relative, 0–100)</div><div id="cdScore"></div><div class="small-muted mt-1" id="cdRaw"></div></div>
+          <div class="section-block"><h3>Contact details</h3><div id="cdContact"></div></div>
+        </div>
+      </div>
+      <div class="card-x mb-3">
+        <div class="card-head"><h2>Skills check</h2><span class="sub ms-auto">Keyword match</span></div>
+        <div class="card-body-x">
+          <div class="section-block"><h3>Matching skills</h3><div id="cdMatched"></div></div>
+          <div class="section-block"><h3>Missing / unmatched skills</h3><div id="cdMissing"></div></div>
+          <p class="small-muted mt-3 mb-0">“Missing” means the skill named in the JD was not found as a word in this resume. It does not affect the ranking.</p>
+        </div>
+      </div>
+      <div class="card-x">
+        <div class="card-head"><h2>Score by JD section</h2></div>
+        <div class="card-body-x" id="cdSections"></div>
+      </div>
+    </div>
+
+    <div class="col-xl-8">
+      <div class="card-x mb-3">
+        <div class="card-head"><h2>Resume profile</h2><span class="sub ms-auto">Only information present in the resume is shown</span></div>
+        <div class="card-body-x" id="cdProfile"><div class="skeleton mb-2" style="height:80px"></div><div class="skeleton" style="height:80px"></div></div>
+      </div>
+      <div class="card-x mb-3">
+        <div class="card-head"><h2>Why this score: closest matches</h2></div>
+        <div class="card-body-x" id="cdEvidence"></div>
+      </div>
+      <div class="card-x">
+        <div class="card-head"><h2>Extracted resume content</h2>
+          <button class="btn btn-sm btn-light ms-auto" data-bs-toggle="collapse" data-bs-target="#cdTextWrap" aria-expanded="false">Show / hide</button></div>
+        <div class="card-body-x collapse" id="cdTextWrap"><div class="pre-text" id="cdText"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="viewerModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title" id="viewerTitle">Resume</h5>
+        <a class="btn btn-sm btn-light ms-auto me-2" id="viewerDownload"><i class="bi bi-download me-1"></i>Download</a>
+        <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body" id="viewerBody"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/viewer.js') }}"></script><script src="{{ url_for('static', filename='js/candidate.js') }}"></script>{% endblock %}
